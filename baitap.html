@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mr.Shoes – Giày Thể Thao & Thời Trang</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:    #0a0a0a;
+      --white:    #ffffff;
+      --gray-100: #f5f5f5;
+      --gray-200: #e8e8e8;
+      --gray-400: #9e9e9e;
+      --gray-600: #616161;
+      --accent:   #ff3c00;
+      --accent-hover: #e03500;
+      --radius:   14px;
+      --shadow:   0 8px 40px rgba(0,0,0,.10);
+    }
+
+    body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--black); }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ── NAVBAR ─────────────────────────────── */
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 64px; height: 72px;
+      background: rgba(255,255,255,.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .nav-logo { font-size: 22px; font-weight: 900; letter-spacing: -1px; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 36px; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: var(--gray-600); transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--black); }
+    .nav-actions { display: flex; align-items: center; gap: 20px; }
+    .nav-icon { cursor: pointer; width: 24px; height: 24px; color: var(--gray-600); transition: color .2s; }
+    .nav-icon:hover { color: var(--black); }
+    .btn-nav-cart {
+      position: relative; display: flex; align-items: center; gap: 8px;
+      padding: 10px 20px; background: var(--black); color: var(--white);
+      border-radius: 50px; font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: background .2s;
+    }
+    .btn-nav-cart:hover { background: var(--accent); }
+    .cart-badge {
+      position: absolute; top: -6px; right: -6px;
+      background: var(--accent); color: #fff;
+      border-radius: 50%; width: 18px; height: 18px;
+      font-size: 10px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ── HERO ───────────────────────────────── */
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding: 0 64px; gap: 48px; align-items: center;
+      background: linear-gradient(135deg, #fafafa 60%, #fff1ec 100%);
+      position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: ''; position: absolute; width: 600px; height: 600px;
+      right: -120px; top: -80px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,60,0,.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px; background: #fff3f0; border-radius: 50px;
+      font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 24px;
+    }
+    .hero-badge::before {
+      content: ''; width: 6px; height: 6px;
+      background: var(--accent); border-radius: 50%;
+    }
+    .hero-title {
+      font-size: clamp(44px, 5vw, 72px); font-weight: 900;
+      line-height: 1.08; letter-spacing: -2.5px;
+      margin-bottom: 24px;
+    }
+    .hero-title em { font-style: normal; color: var(--accent); }
+    .hero-desc { font-size: 16px; color: var(--gray-600); line-height: 1.7; max-width: 460px; margin-bottom: 40px; }
+    .hero-actions { display: flex; gap: 16px; align-items: center; }
+    .btn-primary {
+      padding: 16px 36px; background: var(--black); color: var(--white);
+      border-radius: 50px; font-size: 15px; font-weight: 700;
+      cursor: pointer; transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+    .btn-outline {
+      padding: 16px 36px; background: transparent; color: var(--black);
+      border: 2px solid var(--gray-200); border-radius: 50px;
+      font-size: 15px; font-weight: 600; cursor: pointer; transition: border-color .2s;
+    }
+    .btn-outline:hover { border-color: var(--black); }
+    .hero-stats { display: flex; gap: 40px; margin-top: 48px; }
+    .stat-item { border-left: 3px solid var(--gray-200); padding-left: 16px; }
+    .stat-item:first-child { border-color: var(--accent); }
+    .stat-num { font-size: 28px; font-weight: 900; letter-spacing: -1px; }
+    .stat-label { font-size: 12px; color: var(--gray-400); font-weight: 500; margin-top: 2px; }
+
+    /* Hero visual – shoe mockup */
+    .hero-visual { display: flex; justify-content: center; align-items: center; position: relative; }
+    .hero-shoe-bg {
+      width: 460px; height: 460px; border-radius: 50%;
+      background: linear-gradient(145deg, #ffe8e0 0%, #ffd6c2 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-shoe-img {
+      font-size: 220px; line-height: 1;
+      filter: drop-shadow(0 24px 40px rgba(0,0,0,.20));
+      transform: rotate(-15deg) translateY(-10px);
+      transition: transform .4s;
+    }
+    .hero-shoe-bg:hover .hero-shoe-img { transform: rotate(-5deg) translateY(-20px); }
+    .hero-tag {
+      position: absolute; background: var(--white); border-radius: 14px;
+      padding: 10px 16px; box-shadow: var(--shadow);
+      font-size: 13px; font-weight: 600; white-space: nowrap;
+    }
+    .hero-tag.tag1 { top: 60px; left: -20px; }
+    .hero-tag.tag2 { bottom: 80px; right: -20px; color: var(--accent); }
+    .hero-tag small { display: block; font-size: 11px; font-weight: 400; color: var(--gray-400); }
+
+    /* ── BRANDS ─────────────────────────────── */
+    .brands {
+      padding: 32px 64px;
+      background: var(--black); color: rgba(255,255,255,.4);
+      display: flex; align-items: center; gap: 0; overflow: hidden;
+    }
+    .brands-label { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; margin-right: 48px; }
+    .brands-track { display: flex; gap: 56px; align-items: center; }
+    .brand-name { font-size: 18px; font-weight: 900; letter-spacing: -0.5px; white-space: nowrap; }
+
+    /* ── SECTION HEADER ─────────────────────── */
+    .section { padding: 96px 64px; }
+    .section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 52px; }
+    .section-tag { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .section-title { font-size: clamp(28px, 3vw, 42px); font-weight: 900; letter-spacing: -1.5px; }
+    .section-link { font-size: 14px; font-weight: 600; color: var(--gray-400); display: flex; align-items: center; gap: 6px; transition: color .2s; white-space: nowrap; }
+    .section-link:hover { color: var(--black); }
+
+    /* ── CATEGORIES ─────────────────────────── */
+    .categories { background: var(--gray-100); }
+    .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .cat-card {
+      border-radius: var(--radius); overflow: hidden; cursor: pointer;
+      position: relative; height: 220px;
+      transition: transform .3s; background: var(--white);
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: flex-end; padding: 24px;
+    }
+    .cat-card:hover { transform: translateY(-6px); }
+    .cat-card:hover .cat-icon { transform: scale(1.1) translateY(-8px); }
+    .cat-icon { font-size: 80px; position: absolute; top: 28px; transition: transform .3s; }
+    .cat-label { font-size: 16px; font-weight: 700; position: relative; z-index: 1; }
+    .cat-count { font-size: 12px; color: var(--gray-400); font-weight: 500; margin-top: 4px; position: relative; z-index: 1; }
+    .cat-card.accent-card { background: var(--black); color: var(--white); }
+    .cat-card.accent-card .cat-count { color: rgba(255,255,255,.5); }
+
+    /* ── PRODUCT GRID ───────────────────────── */
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+    .product-card {
+      border-radius: var(--radius); overflow: hidden;
+      background: var(--white); cursor: pointer;
+      border: 1px solid var(--gray-200);
+      transition: box-shadow .25s, transform .25s;
+    }
+    .product-card:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+    .product-img-wrap {
+      height: 240px; background: var(--gray-100);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 120px; position: relative; overflow: hidden;
+    }
+    .product-img-wrap .product-emoji { transition: transform .3s; }
+    .product-card:hover .product-emoji { transform: scale(1.08) rotate(-5deg); }
+    .product-badge {
+      position: absolute; top: 14px; left: 14px;
+      background: var(--accent); color: #fff;
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 50px;
+    }
+    .product-badge.new { background: #1a1a1a; }
+    .product-wishlist {
+      position: absolute; top: 14px; right: 14px;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--white); display: flex; align-items: center;
+      justify-content: center; font-size: 16px; cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,.10);
+    }
+    .product-info { padding: 18px 20px 20px; }
+    .product-brand { font-size: 11px; font-weight: 600; color: var(--gray-400); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .product-name { font-size: 15px; font-weight: 700; margin-bottom: 10px; line-height: 1.3; }
+    .product-colors { display: flex; gap: 6px; margin-bottom: 12px; }
+    .color-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: border-color .2s; }
+    .color-dot:first-child { border-color: var(--black); }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; }
+    .product-price { font-size: 20px; font-weight: 800; }
+    .product-price-old { font-size: 12px; color: var(--gray-400); text-decoration: line-through; margin-left: 6px; font-weight: 400; }
+    .btn-add-cart {
+      padding: 9px 18px; background: var(--black); color: var(--white);
+      border-radius: 50px; font-size: 12px; font-weight: 700;
+      cursor: pointer; transition: background .2s;
+    }
+    .btn-add-cart:hover { background: var(--accent); }
+
+    /* ── PROMO BANNER ───────────────────────── */
+    .promo-banner {
+      margin: 0 64px; border-radius: 24px;
+      background: var(--black); color: var(--white);
+      display: grid; grid-template-columns: 1fr auto;
+      align-items: center; padding: 56px 72px;
+      position: relative; overflow: hidden;
+    }
+    .promo-banner::before {
+      content: ''; position: absolute; right: 200px; top: -60px;
+      width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,60,0,.25) 0%, transparent 70%);
+    }
+    .promo-tag { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+    .promo-title { font-size: clamp(28px, 3.5vw, 52px); font-weight: 900; letter-spacing: -2px; line-height: 1.1; margin-bottom: 20px; }
+    .promo-desc { font-size: 15px; color: rgba(255,255,255,.6); margin-bottom: 32px; }
+    .btn-promo { display: inline-block; padding: 16px 40px; background: var(--accent); color: var(--white); border-radius: 50px; font-size: 15px; font-weight: 700; transition: background .2s; }
+    .btn-promo:hover { background: var(--accent-hover); }
+    .promo-shoe { font-size: 180px; filter: drop-shadow(0 20px 40px rgba(0,0,0,.4)); transform: rotate(15deg); }
+
+    /* ── FEATURES ───────────────────────────── */
+    .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+    .feature-card {
+      padding: 36px 28px; border-radius: var(--radius);
+      border: 1px solid var(--gray-200); transition: box-shadow .2s;
+    }
+    .feature-card:hover { box-shadow: var(--shadow); }
+    .feature-icon { font-size: 40px; margin-bottom: 18px; }
+    .feature-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .feature-desc { font-size: 14px; color: var(--gray-600); line-height: 1.6; }
+
+    /* ── TESTIMONIALS ───────────────────────── */
+    .testimonials { background: var(--gray-100); }
+    .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .review-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 28px; box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    }
+    .review-stars { color: #f59e0b; font-size: 15px; letter-spacing: 2px; margin-bottom: 14px; }
+    .review-text { font-size: 14px; color: var(--gray-600); line-height: 1.7; margin-bottom: 20px; }
+    .reviewer { display: flex; align-items: center; gap: 12px; }
+    .reviewer-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--gray-200); display: flex; align-items: center;
+      justify-content: center; font-size: 22px;
+    }
+    .reviewer-name { font-size: 14px; font-weight: 700; }
+    .reviewer-tag { font-size: 12px; color: var(--gray-400); }
+
+    /* ── NEWSLETTER ─────────────────────────── */
+    .newsletter {
+      padding: 80px 64px; display: flex; align-items: center;
+      justify-content: space-between; gap: 40px;
+      border-top: 1px solid var(--gray-200);
+    }
+    .newsletter-copy { max-width: 460px; }
+    .newsletter-title { font-size: 32px; font-weight: 900; letter-spacing: -1px; margin-bottom: 10px; }
+    .newsletter-desc { font-size: 15px; color: var(--gray-600); }
+    .newsletter-form { display: flex; gap: 12px; }
+    .newsletter-input {
+      flex: 1; padding: 14px 22px; border: 2px solid var(--gray-200);
+      border-radius: 50px; font-size: 14px; outline: none;
+      font-family: inherit; transition: border-color .2s; min-width: 280px;
+    }
+    .newsletter-input:focus { border-color: var(--black); }
+    .btn-subscribe { padding: 14px 32px; background: var(--black); color: var(--white); border-radius: 50px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: background .2s; }
+    .btn-subscribe:hover { background: var(--accent); }
+
+    /* ── FOOTER ─────────────────────────────── */
+    .footer { background: var(--black); color: rgba(255,255,255,.7); padding: 64px 64px 40px; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 56px; }
+    .footer-brand .nav-logo { margin-bottom: 16px; color: var(--white); }
+    .footer-desc { font-size: 14px; line-height: 1.7; max-width: 280px; }
+    .footer-social { display: flex; gap: 12px; margin-top: 24px; }
+    .social-btn { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; transition: background .2s; }
+    .social-btn:hover { background: var(--accent); }
+    .footer-col-title { font-size: 13px; font-weight: 700; color: var(--white); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 20px; }
+    .footer-links { display: flex; flex-direction: column; gap: 12px; }
+    .footer-links a { font-size: 14px; transition: color .2s; }
+    .footer-links a:hover { color: var(--white); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 28px; display: flex; align-items: center; justify-content: space-between; }
+    .footer-copy { font-size: 13px; }
+    .footer-legal { display: flex; gap: 24px; font-size: 13px; }
+    .footer-legal a:hover { color: var(--white); }
+
+    /* ── RESPONSIVE (basic) ─────────────────── */
+    @media (max-width: 1024px) {
+      .navbar, .hero, .section, .newsletter { padding-left: 32px; padding-right: 32px; }
+      .promo-banner { margin: 0 32px; }
+      .product-grid, .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding-top: 48px; padding-bottom: 64px; }
+      .hero-visual { display: none; }
+      .review-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .newsletter { flex-direction: column; align-items: flex-start; }
+      .newsletter-form { flex-direction: column; width: 100%; }
+      .newsletter-input { min-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════ NAVBAR ════════════════ -->
+<nav class="navbar">
+  <div class="nav-logo">Mr.<span>Shoes</span></div>
+  <div class="nav-links">
+    <a href="#" class="active">Trang chủ</a>
+    <a href="#">Nam</a>
+    <a href="#">Nữ</a>
+    <a href="#">Trẻ em</a>
+    <a href="#">Sale</a>
+    <a href="#">Thương hiệu</a>
+  </div>
+  <div class="nav-actions">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <div class="btn-nav-cart">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg>
+      Giỏ hàng
+      <span class="cart-badge">3</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════════════ HERO ════════════════ -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Bộ sưu tập Xuân Hè 2026 🔥</div>
+    <h1 class="hero-title">Mỗi bước đi<br/>là một <em>phong cách</em></h1>
+    <p class="hero-desc">Khám phá hàng nghìn đôi giày từ các thương hiệu hàng đầu thế giới. Chất lượng đỉnh cao, phong cách không giới hạn.</p>
+    <div class="hero-actions">
+      <div class="btn-primary">Mua ngay</div>
+      <div class="btn-outline">Xem bộ sưu tập</div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">50K+</div>
+        <div class="stat-label">Khách hàng hài lòng</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1,200+</div>
+        <div class="stat-label">Mẫu giày</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">40+</div>
+        <div class="stat-label">Thương hiệu</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-shoe-bg">
+      <div class="hero-shoe-img">👟</div>
+    </div>
+    <div class="hero-tag tag1">
+      <small>Thương hiệu hot</small>
+      Nike Air Max 270
+    </div>
+    <div class="hero-tag tag2">
+      <small>Giảm đến</small>
+      40% OFF
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ BRANDS ════════════════ -->
+<div class="brands">
+  <span class="brands-label">Đối tác thương hiệu</span>
+  <div class="brands-track">
+    <span class="brand-name">NIKE</span>
+    <span class="brand-name">ADIDAS</span>
+    <span class="brand-name">PUMA</span>
+    <span class="brand-name">NEW BALANCE</span>
+    <span class="brand-name">VANS</span>
+    <span class="brand-name">CONVERSE</span>
+    <span class="brand-name">REEBOK</span>
+  </div>
+</div>
+
+<!-- ════════════════ CATEGORIES ════════════════ -->
+<section class="section categories">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">Danh mục</div>
+      <div class="section-title">Mua theo phong cách</div>
+    </div>
+    <a href="#" class="section-link">Tất cả danh mục →</a>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card accent-card">
+      <div class="cat-icon">👟</div>
+      <div class="cat-label">Thể thao</div>
+      <div class="cat-count">320 sản phẩm</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">👠</div>
+      <div class="cat-label">Cao gót</div>
+      <div class="cat-count">185 sản phẩm</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">🥾</div>
+      <div class="cat-label">Boot</div>
+      <div class="cat-count">210 sản phẩm</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">🩴</div>
+      <div class="cat-label">Dép & Sandal</div>
+      <div class="cat-count">150 sản phẩm</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ PRODUCTS ════════════════ -->
+<section class="section">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">Nổi bật</div>
+      <div class="section-title">Sản phẩm bán chạy</div>
+    </div>
+    <a href="#" class="section-link">Xem tất cả →</a>
+  </div>
+  <div class="product-grid">
+
+    <!-- Card 1 -->
+    <div class="product-card">
+      <div class="product-img-wrap" style="background:#f0f4ff;">
+        <span class="product-badge">-30%</span>
+        <div class="wishlist product-wishlist">🤍</div>
+        <div class="product-emoji">👟</div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Nike</div>
+        <div class="product-name">Air Max 270 React</div>
+        <div class="product-colors">
+          <div class="color-dot" style="background:#3b82f6;"></div>
+          <div class="color-dot" style="background:#1f2937;"></div>
+          <div class="color-dot" style="background:#f87171;"></div>
+        </div>
+        <div class="product-footer">
+          <div><span class="product-price">1.890.000₫</span><span class="product-price-old">2.700.000₫</span></div>
+          <div class="btn-add-cart">+ Thêm</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="product-card">
+      <div class="product-img-wrap" style="background:#f0fff4;">
+        <span class="product-badge new">Mới</span>
+        <div class="product-wishlist">🤍</div>
+        <div class="product-emoji">👞</div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Adidas</div>
+        <div class="product-name">Ultraboost 22 Core</div>
+        <div class="product-colors">
+          <div class="color-dot" style="background:#d1d5db;"></div>
+          <div class="color-dot" style="background:#a3e635;"></div>
+          <div class="color-dot" style="background:#0ea5e9;"></div>
+        </div>
+        <div class="product-footer">
+          <div><span class="product-price">2.450.000₫</span></div>
+          <div class="btn-add-cart">+ Thêm</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="product-card">
+      <div class="product-img-wrap" style="background:#fff7ed;">
+        <span class="product-badge">-20%</span>
+        <div class="product-wishlist">❤️</div>
+        <div class="product-emoji">🥿</div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Puma</div>
+        <div class="product-name">RS-X Reinvention</div>
+        <div class="product-colors">
+          <div class="color-dot" style="background:#fbbf24;"></div>
+          <div class="color-dot" style="background:#ef4444;"></div>
+          <div class="color-dot" style="background:#fff;border:2px solid #ccc;"></div>
+        </div>
+        <div class="product-footer">
+          <div><span class="product-price">1.599.000₫</span><span class="product-price-old">1.999.000₫</span></div>
+          <div class="btn-add-cart">+ Thêm</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="product-card">
+      <div class="product-img-wrap" style="background:#fdf4ff;">
+        <span class="product-badge new">Mới</span>
+        <div class="product-wishlist">🤍</div>
+        <div class="product-emoji">👡</div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Converse</div>
+        <div class="product-name">Chuck Taylor All Star Hi</div>
+        <div class="product-colors">
+          <div class="color-dot" style="background:#0a0a0a;"></div>
+          <div class="color-dot" style="background:#fff;border:2px solid #ccc;"></div>
+          <div class="color-dot" style="background:#ef4444;"></div>
+        </div>
+        <div class="product-footer">
+          <div><span class="product-price">1.290.000₫</span></div>
+          <div class="btn-add-cart">+ Thêm</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="product-card">
+      <div class="product-img-wrap" style="background:#fef2f2;">
+        <span class="product-badge">-15%</span>
+        <div class="product-wishlist">🤍</div>
+        <div class="product-emoji">🥾</div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">New Balance</div>
+        <div class="product-name">574 Classic Brown</div>
+        <div class="product-colors">
+          <div class="color-dot" style="background:#a16207;"></div>
+          <div class="color-dot" style="background:#6b7280;"></div>
+          <div class="color-dot" style="background:#1f2937;"></div>
+        </div>
+        <div class="product-footer">
+          <div><span class="product-price">2.100.000₫</span><span class="product-price-old">2.470.000₫</span></div>
+          <div class="btn-add-cart">+ Thêm</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="product-card">
+      <div class="product-img-wrap" style="background:#f0fdf4;">
+        <span class="product-badge new">Mới</span>
+        <div class="product-wishlist">🤍</div>
+        <div class="product-emoji">🩴</div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Vans</div>
+        <div class="product-name">Old Skool Platform</div>
+        <div class="product-colors">
+          <div class="color-dot" style="background:#1f2937;"></div>
+          <div class="color-dot" style="background:#dc2626;"></div>
+          <div class="color-dot" style="background:#d1d5db;"></div>
+        </div>
+        <div class="product-footer">
+          <div><span class="product-price">1.450.000₫</span></div>
+          <div class="btn-add-cart">+ Thêm</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 7 -->
+    <div class="product-card">
+      <div class="product-img-wrap" style="background:#eff6ff;">
+        <span class="product-badge">-25%</span>
+        <div class="product-wishlist">🤍</div>
+        <div class="product-emoji">👟</div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Reebok</div>
+        <div class="product-name">Classic Leather Legacy</div>
+        <div class="product-colors">
+          <div class="color-dot" style="background:#fff;border:2px solid #ccc;"></div>
+          <div class="color-dot" style="background:#6b7280;"></div>
+          <div class="color-dot" style="background:#854d0e;"></div>
+        </div>
+        <div class="product-footer">
+          <div><span class="product-price">1.720.000₫</span><span class="product-price-old">2.290.000₫</span></div>
+          <div class="btn-add-cart">+ Thêm</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 8 -->
+    <div class="product-card">
+      <div class="product-img-wrap" style="background:#fefce8;">
+        <span class="product-badge new">Hot</span>
+        <div class="product-wishlist">🤍</div>
+        <div class="product-emoji">👠</div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Steve Madden</div>
+        <div class="product-name">Novela Heeled Sandal</div>
+        <div class="product-colors">
+          <div class="color-dot" style="background:#fbbf24;"></div>
+          <div class="color-dot" style="background:#0a0a0a;"></div>
+          <div class="color-dot" style="background:#ec4899;"></div>
+        </div>
+        <div class="product-footer">
+          <div><span class="product-price">1.890.000₫</span></div>
+          <div class="btn-add-cart">+ Thêm</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════ PROMO BANNER ════════════════ -->
+<div class="promo-banner">
+  <div>
+    <div class="promo-tag">Flash Sale – Giới hạn 48 giờ</div>
+    <div class="promo-title">Giảm đến 50%<br/>toàn bộ Nike & Adidas</div>
+    <div class="promo-desc">Ưu đãi đặc biệt chỉ dành cho thành viên đăng ký. Đừng bỏ lỡ bộ sưu tập mùa hè mới nhất.</div>
+    <a href="#" class="btn-promo">Mua ngay với giá tốt nhất</a>
+  </div>
+  <div class="promo-shoe">👟</div>
+</div>
+
+<!-- ════════════════ FEATURES ════════════════ -->
+<section class="section">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">Cam kết</div>
+      <div class="section-title">Tại sao chọn Mr.Shoes?</div>
+    </div>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🚚</div>
+      <div class="feature-title">Miễn phí vận chuyển</div>
+      <div class="feature-desc">Miễn phí giao hàng toàn quốc cho đơn hàng từ 500.000₫. Giao trong 2–3 ngày làm việc.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔄</div>
+      <div class="feature-title">Đổi trả 30 ngày</div>
+      <div class="feature-desc">Không hài lòng? Đổi trả dễ dàng trong vòng 30 ngày kể từ ngày mua. Không phát sinh chi phí.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🛡️</div>
+      <div class="feature-title">Hàng chính hãng 100%</div>
+      <div class="feature-desc">Tất cả sản phẩm đều có chứng nhận chính hãng từ nhà sản xuất. Cam kết hoàn tiền nếu hàng giả.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💳</div>
+      <div class="feature-title">Thanh toán an toàn</div>
+      <div class="feature-desc">Hỗ trợ đa dạng hình thức thanh toán: thẻ tín dụng, MoMo, ZaloPay, chuyển khoản và COD.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ TESTIMONIALS ════════════════ -->
+
+<!-- ════════════════ NEWSLETTER ════════════════ -->
+<div class="newsletter">
+  <div class="newsletter-copy">
+    <div class="newsletter-title">Đừng bỏ lỡ ưu đãi nào 🎁</div>
+    <p class="newsletter-desc">Đăng ký nhận bản tin để nhận thông báo khuyến mãi sớm nhất và ưu đãi độc quyền dành riêng cho thành viên.</p>
+  </div>
+  <div class="newsletter-form">
+    <input class="newsletter-input" type="email" placeholder="Nhập email của bạn..."/>
+    <div class="btn-subscribe">Đăng ký ngay</div>
+  </div>
+</div>
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo">Mr.<span>Shoes</span></div>
+      <p class="footer-desc">Cửa hàng giày thể thao &amp; thời trang số 1 Việt Nam. Chúng tôi mang đến những đôi giày chất lượng nhất với giá tốt nhất.</p>
+      <div class="footer-social">
+        <div class="social-btn">📘</div>
+        <div class="social-btn">📸</div>
+        <div class="social-btn">🎵</div>
+        <div class="social-btn">▶️</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Sản phẩm</div>
+      <div class="footer-links">
+        <a href="#">Nam</a><a href="#">Nữ</a>
+        <a href="#">Trẻ em</a><a href="#">Thể thao</a>
+        <a href="#">Cao gót</a><a href="#">Boot</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Hỗ trợ</div>
+      <div class="footer-links">
+        <a href="#">Trung tâm trợ giúp</a><a href="#">Theo dõi đơn hàng</a>
+        <a href="#">Đổi trả hàng</a><a href="#">Hướng dẫn chọn size</a>
+        <a href="#">Liên hệ chúng tôi</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Thông tin</div>
+      <div class="footer-links">
+        <a href="#">Về Mr.Shoes</a><a href="#">Blog thời trang</a>
+        <a href="#">Chương trình đại lý</a><a href="#">Tuyển dụng</a>
+        <a href="#">Báo chí</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Mr.Shoes. All rights reserved.</span>
+    <div class="footer-legal">
+      <a href="#">Chính sách bảo mật</a>
+      <a href="#">Điều khoản sử dụng</a>
+      <a href="#">Cookie</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
